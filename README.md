@@ -8,11 +8,13 @@ Blueprints Home Assistant réutilisables, maintenus par [Glawnn](https://github.
 |---|---|
 | [Hue Dimmer v2 — On/Off + luminosité](blueprints/automation/hue_dimmer_v2_onoff.yaml) | Marche/arrêt, variation de luminosité et comportements d'appui court/long configurables (deux cibles) avec une télécommande Philips Hue Dimmer Switch v2 (Zigbee2MQTT). |
 | [Motion-activated Light](blueprints/automation/motion-activated-light.yaml) | Allume/éteint automatiquement une lumière selon la détection d'un capteur de mouvement, avec un délai d'extinction réglable et un seuil de luminosité optionnel. |
+| [Sonoff Switch — Toggle lumière](blueprints/automation/sonoff_switch_toggle.yaml) | Bascule une lumière, un groupe ou une zone à chaque appui sur un bouton Sonoff (Zigbee2MQTT) en mode détâché. |
 
 ## Installation
 
 [![Ouvrir votre instance Home Assistant et afficher le dialogue d'import du blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FGlawnn%2Fha.blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fhue_dimmer_v2_onoff.yaml)
 [![Ouvrir votre instance Home Assistant et afficher le dialogue d'import du blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FGlawnn%2Fha.blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fmotion-activated-light.yaml)
+[![Ouvrir votre instance Home Assistant et afficher le dialogue d'import du blueprint.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FGlawnn%2Fha.blueprints%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fsonoff_switch_toggle.yaml)
 
 Ou manuellement :
 

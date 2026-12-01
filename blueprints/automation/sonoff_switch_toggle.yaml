@@ -1,0 +1,132 @@
+blueprint:
+  name: "Sonoff Switch — Toggle lumière"
+  description: >-
+    Contrôle une lumière, un groupe ou une zone avec un bouton Sonoff
+    (Zigbee2MQTT) en mode détâché (detach_relay_mode). Chaque appui sur le
+    bouton physique bascule l'état de la cible (ou exécute l'action choisie).
+  domain: automation
+  author: Glawnn
+  source_url: https://github.com/Glawnn/ha.blueprints/blob/main/blueprints/automation/sonoff_switch_toggle.yaml
+  homeassistant:
+    min_version: 2026.11.0
+  input:
+    remote_section:
+      name: Bouton Sonoff
+      icon: mdi:remote
+      input:
+        remote:
+          name: Bouton Sonoff
+          description: >
+            Bouton Sonoff (Zigbee2MQTT) avec detach_relay_mode activé.
+          selector:
+            device:
+              filter:
+                - integration: mqtt
+                  manufacturer: SONOFF
+              multiple: false
+    targets_section:
+      name: Cible
+      icon: mdi:lightbulb-group
+      input:
+        target:
+          name: Cible
+          description: >
+            Lumière, groupe ou zone à piloter.
+          selector:
+            target:
+              entity:
+                domain: [light, group]
+    action_section:
+      name: Action
+      icon: mdi:power
+      input:
+        action_type:
+          name: Comportement
+          default: toggle
+          selector:
+            select:
+              options:
+                - value: toggle
+                  label: Basculer (toggle)
+                - value: turn_on
+                  label: Allumer
+                - value: turn_off
+                  label: Éteindre
+    settings_section:
+      name: Réglages
+      icon: mdi:cog
+      input:
+        mode:
+          name: Mode d'automatisation
+          default: restart
+          selector:
+            select:
+              options:
+                - value: restart
+                  label: Restart (recommandé)
+                - value: single
+                  label: Single
+        transition:
+          name: Transition (secondes)
+          description: Durée de transition marche/arrêt.
+          default: 0.5
+          selector:
+            number:
+              min: 0
+              max: 60
+              unit_of_measurement: s
+
+trigger:
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: single
+    id: single
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: double
+    id: double
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: hold
+    id: hold
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: release
+    id: release
+
+action:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ action_type == 'toggle' }}"
+        sequence:
+          - service: light.toggle
+            target: !input target
+            data:
+              transition: !input transition
+      - conditions:
+          - condition: template
+            value_template: "{{ action_type == 'turn_on' }}"
+        sequence:
+          - service: light.turn_on
+            target: !input target
+            data:
+              transition: !input transition
+      - conditions:
+          - condition: template
+            value_template: "{{ action_type == 'turn_off' }}"
+        sequence:
+          - service: light.turn_off
+            target: !input target
+            data:
+              transition: !input transition
+
+mode: !input mode
