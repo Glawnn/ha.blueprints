@@ -81,26 +81,20 @@ trigger:
     domain: mqtt
     device_id: !input remote
     type: action
-    subtype: single
-    id: single
+    subtype: toggle
+    id: toggle
   - platform: device
     domain: mqtt
     device_id: !input remote
     type: action
-    subtype: double
-    id: double
+    subtype: double_click
+    id: double_click
   - platform: device
     domain: mqtt
     device_id: !input remote
     type: action
-    subtype: hold
-    id: hold
-  - platform: device
-    domain: mqtt
-    device_id: !input remote
-    type: action
-    subtype: release
-    id: release
+    subtype: long_press
+    id: long_press
 
 action:
   - choose:
