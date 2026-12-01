@@ -10,20 +10,19 @@ blueprint:
   homeassistant:
     min_version: 2026.11.0
   input:
-    remote_section:
+    mqtt_section:
       name: Bouton Sonoff
       icon: mdi:remote
       input:
-        remote:
-          name: Bouton Sonoff
+        topic_action:
+          name: Topic MQTT action
           description: >
-            Bouton Sonoff (Zigbee2MQTT) avec detach_relay_mode activé.
+            Topic MQTT où le bouton Sonoff publie ses actions.
+            Ex: zigbee2mqtt/salle_a_manger_inter_2/action
+            (à vérifier dans Développeur → MQTT en appuyant sur le bouton)
+          default: zigbee2mqtt/salle_a_manger_inter_2/action
           selector:
-            device:
-              filter:
-                - integration: mqtt
-                  manufacturer: SONOFF
-              multiple: false
+            text:
     targets_section:
       name: Cible
       icon: mdi:lightbulb-group
@@ -77,30 +76,8 @@ blueprint:
               unit_of_measurement: s
 
 trigger:
-  - platform: device
-    domain: mqtt
-    device_id: !input remote
-    type: action
-    subtype: single
-    id: single
-  - platform: device
-    domain: mqtt
-    device_id: !input remote
-    type: action
-    subtype: double
-    id: double
-  - platform: device
-    domain: mqtt
-    device_id: !input remote
-    type: action
-    subtype: hold
-    id: hold
-  - platform: device
-    domain: mqtt
-    device_id: !input remote
-    type: action
-    subtype: release
-    id: release
+  - platform: mqtt
+    topic: !input topic_action
 
 action:
   - choose:
