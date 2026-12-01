@@ -1,27 +1,29 @@
 blueprint:
   name: "Sonoff Switch — Toggle lumière"
   description: >-
-    Contrôle une lumière, un groupe ou toutes les lumières d'une zone avec un
-    bouton Sonoff (Zigbee2MQTT) en mode détâché (detach_relay_mode). Chaque
-    appui sur le bouton physique bascule l'état de la cible (ou exécute
-    l'action choisie).
+    Contrôle une lumière, un groupe ou une zone avec un bouton Sonoff
+    (Zigbee2MQTT) en mode détâché (detach_relay_mode). Chaque appui sur le
+    bouton physique bascule l'état de la cible (ou exécute l'action choisie).
   domain: automation
   author: Glawnn
   source_url: https://github.com/Glawnn/ha.blueprints/blob/main/blueprints/automation/sonoff_switch_toggle.yaml
   homeassistant:
     min_version: 2026.11.0
   input:
-    mqtt_section:
+    remote_section:
       name: Bouton Sonoff
       icon: mdi:remote
       input:
-        topic_action:
-          name: Topic MQTT action
+        remote:
+          name: Bouton Sonoff
           description: >
-            Topic MQTT où le bouton Sonoff publie ses actions.
-            Ex: zigbee2mqtt/mon_bouton/action
+            Bouton Sonoff (Zigbee2MQTT) avec detach_relay_mode activé.
           selector:
-            text:
+            device:
+              filter:
+                - integration: mqtt
+                  manufacturer: SONOFF
+              multiple: false
     targets_section:
       name: Cible
       icon: mdi:lightbulb-group
@@ -75,8 +77,30 @@ blueprint:
               unit_of_measurement: s
 
 trigger:
-  - platform: mqtt
-    topic: !input topic_action
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: single
+    id: single
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: double
+    id: double
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: hold
+    id: hold
+  - platform: device
+    domain: mqtt
+    device_id: !input remote
+    type: action
+    subtype: release
+    id: release
 
 action:
   - choose:
